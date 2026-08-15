@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0a0a0a;
+  --color-paper: #f4f1ea;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #f4f1ea;
+  background: #0a0a0a;
+  min-height: 100vh;
+  margin: 0;
+}
+
+::selection {
+  color: #0a0a0a;
+  background: #f4f1ea;
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.noise {
+  position: relative;
+}
+
+.noise:after {
+  content: "";
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: 0;
+}
+
+.cta-fill {
+  z-index: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-fill:before {
+  content: "";
+  transform-origin: 0;
+  z-index: -1;
+  background: #f4f1ea;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+}
+
+.cta-fill:hover:before,
+.cta-fill:focus-visible:before {
+  transform: scaleX(1);
+}
+
+.cta-fill:hover,
+.cta-fill:focus-visible {
+  color: #0a0a0a;
+}
+
+.cta-fill-dark {
+  z-index: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-fill-dark:before {
+  content: "";
+  transform-origin: 0;
+  z-index: -1;
+  background: #0a0a0a;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+}
+
+.cta-fill-dark:hover:before,
+.cta-fill-dark:focus-visible:before {
+  transform: scaleX(1);
+}
+
+.cta-fill-dark:hover,
+.cta-fill-dark:focus-visible {
+  color: #f4f1ea;
+}
+
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-zoom:hover img {
+  transform: scale(1.08);
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, #f4f1ea40, transparent);
+  height: 1px;
+}
+
